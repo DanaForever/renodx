@@ -501,6 +501,14 @@ BOOL APIENTRY DllMain(HMODULE h_module, DWORD fdw_reason, LPVOID lpv_reserved) {
             .is_visible = []() { return current_settings_mode >= 2; },
         }; 
 
+        renodx::mods::swapchain::swap_chain_upgrade_targets.push_back({
+            .old_format = reshade::api::format::r8g8b8a8_unorm,
+            .new_format = reshade::api::format::r16g16b16a16_float,
+            .use_resource_view_cloning = true,
+            .use_resource_view_hot_swap = true,    
+            .aspect_ratio = renodx::mods::swapchain::SwapChainUpgradeTarget::BACK_BUFFER,  
+        });
+
         renodx::utils::settings::LoadSetting(renodx::utils::settings::global_name, upgrade_setting);
         bool unsafe_upgrade_8bit = upgrade_setting->GetValue() > 0;
         settings.push_back(upgrade_setting);
@@ -512,7 +520,6 @@ BOOL APIENTRY DllMain(HMODULE h_module, DWORD fdw_reason, LPVOID lpv_reserved) {
                 .ignore_size = true,
                 .use_resource_view_cloning = true,
                 .use_resource_view_hot_swap = true,          
-                //   .aspect_ratio = renodx:mods::swapchain::SwapChainUpgradeTarget::BACK_BUFFER,
             });
         }
 
