@@ -491,7 +491,7 @@ BOOL APIENTRY DllMain(HMODULE h_module, DWORD fdw_reason, LPVOID lpv_reserved) {
             .key = "UnsafeUpgrade8bit",
             .binding = &shader_injection.upgrade_8bit,
             .value_type = renodx::utils::settings::SettingValueType::INTEGER,
-            .default_value = 1.f,
+            .default_value = 0.f,
             .label = "Upgrade 8-bit Render Targets",
             .section = "Display Output",
             .tooltip = "Upgrade Unsafe render targets (untested)",
